@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎰 Spinning Wheel Game</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Theme Toggle Button -->
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+    <span class="theme-icon-dark">🌙</span>
+    <span class="theme-icon-light">☀️</span>
+  </button>
+
+  <!-- Audio for trumpet sound -->
+  <audio id="trumpet-sound" preload="auto">
+    <source src="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAADhAC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAA4T///////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAADhAC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAA4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" type="audio/mp3">
+  </audio>
+
+  <div class="app-container">
+    <!-- Setup Screen -->
+    <div id="setup-screen" class="screen active">
+      <div class="setup-container">
+        <div class="logo-container">
+          <div class="wheel-icon">🎡</div>
+          <h1 class="game-title">Spinning Wheel</h1>
+          <p class="game-subtitle">A Fun Game for Everyone</p>
+        </div>
+        
+        <div class="setup-card">
+          <div class="setup-section">
+            <label class="setup-label">Number of Players</label>
+            <div class="player-count-selector">
+              <button class="count-btn active" data-count="2">2 Players</button>
+              <button class="count-btn" data-count="3">3 Players</button>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <label class="setup-label">Player Names</label>
+            <div id="player-inputs" class="player-inputs">
+              <div class="input-wrapper">
+                <span class="player-emoji">🎮</span>
+                <input type="text" class="player-name-input" placeholder="Player 1 Name" maxlength="15">
+              </div>
+              <div class="input-wrapper">
+                <span class="player-emoji">🎯</span>
+                <input type="text" class="player-name-input" placeholder="Player 2 Name" maxlength="15">
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <label class="setup-label">Number of Chances per Player</label>
+            <div class="chances-selector">
+              <button class="chance-btn" data-chances="3">3</button>
+              <button class="chance-btn active" data-chances="5">5</button>
+              <button class="chance-btn" data-chances="7">7</button>
+              <button class="chance-btn" data-chances="10">10</button>
+            </div>
+          </div>
+
+          <button id="start-game-btn" class="primary-btn">
+            <span>Start Game</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div id="scoreboard-players" class="scoreboard-players"></div>
+      </div>
+
+      <!-- Current Player Indicator -->
+      <div class="current-player-section">
+        <div class="current-player-card">
+          <span class="turn-label">Current Turn</span>
+          <span id="current-player-name" class="current-player-name">Player 1</span>
+          <span id="chances-left" class="chances-left">5 chances left</span>
+        </div>
+      </div>
+
+      <!-- Wheel Container -->
+      <div class="wheel-section">
+        <div class="wheel-container">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheel-canvas" width="350" height="350"></canvas>
+          <div class="wheel-center">
+            <span id="wheel-result">SPIN!</span>
+          </div>
+        </div>
+
+        <button id="spin-btn" class="spin-btn">
+          <span class="spin-text">SPIN THE WHEEL</span>
+          <span class="spin-icon">🎰</span>
+        </button>
+      </div>
+
+      <!-- Result Display -->
+      <div id="result-display" class="result-display hidden">
+        <div class="result-card">
+          <div id="result-emoji" class="result-emoji">🎉</div>
+          <div id="result-value" class="result-value">50</div>
+          <div id="result-category" class="result-category">Queen</div>
+          <div id="result-points" class="result-points">+50 points!</div>
+        </div>
+      </div>
+
+      <!-- Confetti Container -->
+      <div id="confetti-container" class="confetti-container"></div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+      <!-- Snowfall Container -->
+      <div id="snowfall-container" class="snowfall-container"></div>
+      
+      <div class="gameover-container">
+        <div class="trophy-icon">🏆</div>
+        <h1 class="gameover-title">Game Over!</h1>
+        
+        <div id="winner-announcement" class="winner-announcement">
+          <span class="winner-label">Winner</span>
+          <span id="winner-name" class="winner-name">Player 1</span>
+          <span id="winner-score" class="winner-score">250 points</span>
+        </div>
+
+        <div id="final-standings" class="final-standings"></div>
+
+        <button id="play-again-btn" class="primary-btn">
+          <span>Play Again</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
